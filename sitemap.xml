@@ -4,72 +4,56 @@
   <!-- Home -->
   <url>
     <loc>https://strommen.ch/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <!-- About page -->
   <url>
     <loc>https://strommen.ch/about.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-05</lastmod>
   </url>
 
   <!-- Travel map -->
   <url>
     <loc>https://strommen.ch/map.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-15</lastmod>
+  </url>
+
+  <!-- CAD portfolio -->
+  <url>
+    <loc>https://strommen.ch/work/work.html</loc>
+    <lastmod>2026-10-15</lastmod>
   </url>
 
   <!-- Articles -->
   <url>
-    <loc>https://strommen.ch/articles/The%20Future%20of%20US%20Recreational%20General%20Aviation.pdf</loc>
-    <lastmod>2025-11-21</lastmod>
-    <changefreq>yearly</changefreq>
-  </url>
-
-  <url>
-    <loc>https://strommen.ch/articles/atc/atc_whitepaper.pdf</loc>
-    <lastmod>2025-11-21</lastmod>
-    <changefreq>yearly</changefreq>
-  </url>
-
-  <url>
-    <loc>https://strommen.ch/articles/boomer_real_estate/boomer_real_estate.pdf</loc>
-    <lastmod>2025-11-21</lastmod>
-    <changefreq>yearly</changefreq>
+    <loc>https://strommen.ch/articles/boomer_real_estate/boomer-real-estate-2026.pdf</loc>
+    <lastmod>2026-11-27</lastmod>
   </url>
 
   <url>
     <loc>https://strommen.ch/articles/social-clubs/social-clubs-article.pdf</loc>
-    <lastmod>2026-09-27</lastmod>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+
+  <url>
+    <loc>https://strommen.ch/articles/atc/atc_whitepaper.pdf</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+
+  <url>
+    <loc>https://strommen.ch/articles/The%20Future%20of%20US%20Recreational%20General%20Aviation.pdf</loc>
+    <lastmod>2025-11-20</lastmod>
   </url>
 
   <url>
     <loc>https://strommen.ch/articles/plcd-article.html</loc>
     <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
   </url>
 
   <url>
     <loc>https://strommen.ch/articles/IoTHackday.html</loc>
     <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
-  </url>
-
-  <!-- Project archives -->
-  <url>
-    <loc>https://strommen.ch/work/bird-hunting/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
-  </url>
-
-  <url>
-    <loc>https://strommen.ch/work/strommen-services/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>yearly</changefreq>
   </url>
 
 </urlset>
