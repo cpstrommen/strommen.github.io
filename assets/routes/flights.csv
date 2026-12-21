@@ -43,6 +43,7 @@ commercial,MRE,WIL,2
 commercial,RJTT,WIII,1
 commercial,RKSI,WSSS,1
 commercial,WIII,WSSS,1
+pic,21D,KDLH,2
 pic,3T3,KEAU,1
 pic,3T3,KOEO,1
 pic,KANE,KOEO,4
@@ -51,8 +52,13 @@ pic,KANE,KSTP,1
 pic,KEAU,KLUM,1
 pic,KEAU,KOEO,10
 pic,KEAU,KRCX,1
+pic,KGDB,KOEO,2
+pic,KLSE,KOWA,1
+pic,KLSE,KRGK,1
 pic,KLUM,KOEO,1
+pic,KOEO,KOWA,1
 pic,KOEO,KRCX,1
+pic,KOEO,KRGK,1
 pic,KOEO,KRNH,1
 pic,KOEO,KRZN,1
 pic,KOEO,KSSQ,4
