@@ -22,6 +22,9 @@ python3 scripts/preview-map.py
 
 5. Open `http://localhost:8000/map.html` and check the route, markers, popup, and browser console.
 6. Commit the sanitized CSV and generated GeoJSON together.
+7. Push the commit and check that the GitHub Pages build and deployment succeeds in the repository's Actions tab.
+
+If routes appear locally but not on the live map, check the latest Pages deployment. A failed deployment leaves the previous version of the site online; retry the failed job or push a new commit, then reload the map.
 
 ## Flights
 

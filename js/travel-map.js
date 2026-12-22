@@ -18,6 +18,7 @@
     train: '#8e7cc3'
   };
 
+  const ROUTE_ORDER = ['driving', 'train', 'commercial', 'pic'];
   const WORLD_OFFSETS = [-360, 0, 360];
 
   const map = L.map('flight-map', {
@@ -27,6 +28,15 @@
   }).setView([30, 0], 2);
 
   map.attributionControl.addAttribution('Natural Earth');
+
+  function routePane(type) {
+    return `${type}-routes`;
+  }
+
+  // Keep each category above the basemap and below Leaflet's popup pane.
+  ROUTE_ORDER.forEach((type, index) => {
+    map.createPane(routePane(type)).style.zIndex = 410 + index * 10;
+  });
 
   const allBounds = L.latLngBounds();
 
@@ -78,7 +88,7 @@
   }
 
   async function loadCsv(path) {
-    const response = await fetch(path);
+    const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) {
       throw new Error(`Failed to load ${path}: ${response.status}`);
     }
@@ -86,7 +96,7 @@
   }
 
   async function loadJson(path) {
-    const response = await fetch(path);
+    const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) {
       throw new Error(`Failed to load ${path}: ${response.status}`);
     }
@@ -302,8 +312,11 @@
     return `${count} ${count === 1 ? singular : plural}`;
   }
 
-  function markerOptions(color) {
+  function markerOptions(type) {
+    const color = COLORS[type];
+
     return {
+      pane: routePane(type),
       radius: 3,
       color,
       weight: 1,
@@ -312,9 +325,9 @@
     };
   }
 
-  function addAirportMarker(airport, color, popupHtml) {
+  function addAirportMarker(airport, type, popupHtml) {
     WORLD_OFFSETS.forEach(offset => {
-      L.circleMarker(shiftLatLng(airportLatLng(airport), offset), markerOptions(color))
+      L.circleMarker(shiftLatLng(airportLatLng(airport), offset), markerOptions(type))
         .addTo(map)
         .bindPopup(popupHtml);
     });
@@ -353,6 +366,7 @@
       WORLD_OFFSETS.forEach(offset => {
         arcSegments.forEach(segment => {
           L.polyline(shiftSegment(segment, offset), {
+            pane: routePane(type),
             color,
             weight: routeWeight(2.5, count),
             opacity: 0.8,
@@ -361,8 +375,8 @@
         });
       });
 
-      addAirportMarker(origin, color, popupHtml);
-      addAirportMarker(destination, color, popupHtml);
+      addAirportMarker(origin, type, popupHtml);
+      addAirportMarker(destination, type, popupHtml);
     });
   }
 
@@ -396,7 +410,7 @@
     });
   }
 
-  function addRouteGeometry(feature, color, popupHtml, weight = 3.5) {
+  function addRouteGeometry(feature, type, popupHtml, weight = 3.5) {
     const lineStrings = routeLineStrings(feature.geometry);
 
     if (!lineStrings.length) {
@@ -408,7 +422,8 @@
       const latLngs = lineStringToLatLngs(lineString);
       WORLD_OFFSETS.forEach(offset => {
         L.polyline(shiftSegment(latLngs, offset), {
-          color,
+          pane: routePane(type),
+          color: COLORS[type],
           weight,
           opacity: 0.85,
           noClip: true
@@ -505,9 +520,9 @@
         renderedRoutes.add(key);
         const count = routeCount(trip);
         const popupHtml = routePopupHtml('Driving', [from, to], count, 'drive', 'drives');
-        if (addRouteGeometry(feature, COLORS.driving, popupHtml, routeWeight(3.5, count))) {
-          addAirportMarker(airports.get(from), COLORS.driving, popupHtml);
-          addAirportMarker(airports.get(to), COLORS.driving, popupHtml);
+        if (addRouteGeometry(feature, 'driving', popupHtml, routeWeight(3.5, count))) {
+          addAirportMarker(airports.get(from), 'driving', popupHtml);
+          addAirportMarker(airports.get(to), 'driving', popupHtml);
         }
       }
     });
@@ -539,8 +554,8 @@
 
       const count = routeCount(trip);
       const popupHtml = routePopupHtml('Train', stops, count, 'trip', 'trips');
-      if (addRouteGeometry(feature, COLORS.train, popupHtml, routeWeight(3.5, count))) {
-        stops.forEach(stop => addAirportMarker(airports.get(stop), COLORS.train, popupHtml));
+      if (addRouteGeometry(feature, 'train', popupHtml, routeWeight(3.5, count))) {
+        stops.forEach(stop => addAirportMarker(airports.get(stop), 'train', popupHtml));
       }
     });
   }
